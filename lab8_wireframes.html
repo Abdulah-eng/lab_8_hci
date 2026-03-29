@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 8 - Low Fidelity Wireframes | HCI CAPTCHA Design</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f0ede8;
+    font-family: 'DM Sans', sans-serif;
+    padding: 40px 20px;
+    min-height: 100vh;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .page-header h1 {
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 6px;
+  }
+  .page-header h2 {
+    font-family: 'Courier Prime', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: 0.04em;
+  }
+  .page-header p {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 6px;
+    letter-spacing: 0.06em;
+  }
+
+  .screens-row {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .screen-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .screen-num {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: #aaa;
+    text-transform: uppercase;
+  }
+
+  .phone {
+    width: 300px;
+    background: #fff;
+    border: 2px solid #1a1a1a;
+    border-radius: 12px;
+    padding: 20px 18px 24px;
+    position: relative;
+  }
+
+  .phone-title {
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #1a1a1a;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid #1a1a1a;
+    margin-bottom: 14px;
+  }
+
+  .wf-section {
+    font-family: 'Courier Prime', monospace;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #bbb;
+    margin: 10px 0 5px;
+  }
+
+  .wf-field {
+    border: 1.5px solid #ccc;
+    border-radius: 4px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 10px;
+    color: #bbb;
+    font-family: 'Courier Prime', monospace;
+    margin-bottom: 7px;
+  }
+
+  .wf-select {
+    border: 1.5px solid #ccc;
+    border-radius: 4px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    font-size: 10px;
+    color: #bbb;
+    font-family: 'Courier Prime', monospace;
+    margin-bottom: 7px;
+  }
+
+  .wf-btn {
+    border: 2px solid #1a1a1a;
+    border-radius: 4px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: #1a1a1a;
+    margin-top: 8px;
+  }
+
+  .wf-captcha {
+    border: 1.5px dashed #999;
+    border-radius: 4px;
+    padding: 10px;
+    margin: 6px 0;
+  }
+
+  .wf-distorted {
+    font-family: 'Courier Prime', monospace;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    text-align: center;
+    color: #555;
+    text-decoration: line-through;
+    font-style: italic;
+    padding: 6px 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(0,0,0,0.04) 5px, rgba(0,0,0,0.04) 10px);
+  }
+
+  .icon-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-top: 7px;
+  }
+
+  .icon-btn {
+    width: 26px;
+    height: 26px;
+    border: 1.5px solid #ccc;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .wf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+
+  .wf-cell {
+    aspect-ratio: 1;
+    border: 1.5px solid #ccc;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    color: #bbb;
+    font-family: 'Courier Prime', monospace;
+    background: #f9f9f9;
+    position: relative;
+  }
+
+  .wf-cell.sel {
+    background: #e0e0e0;
+    border-color: #555;
+  }
+
+  .wf-cell.sel::after {
+    content: '✓';
+    position: absolute;
+    top: 2px;
+    right: 3px;
+    font-size: 8px;
+    color: #2a6e2a;
+  }
+
+  .puzzle-img {
+    border: 1.5px dashed #ccc;
+    border-radius: 3px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 8px;
+    background: #fafafa;
+  }
+
+  .puzzle-label {
+    font-size: 9px;
+    color: #ccc;
+    font-family: 'Courier Prime', monospace;
+  }
+
+  .puzzle-hole {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border: 1.5px dashed #888;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7px;
+    color: #999;
+    font-family: 'Courier Prime', monospace;
+  }
+
+  .puzzle-piece {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid #888;
+    border-radius: 3px;
+    background: #e8e8e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7px;
+    color: #666;
+    font-family: 'Courier Prime', monospace;
+  }
+
+  .slider-track {
+    border: 1.5px solid #ccc;
+    border-radius: 4px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    background: repeating-linear-gradient(90deg, transparent, transparent 18px, rgba(0,0,0,0.03) 18px, rgba(0,0,0,0.03) 36px);
+  }
+
+  .slider-thumb {
+    width: 38px;
+    height: 38px;
+    border: 1.5px solid #888;
+    border-radius: 3px;
+    background: #ebebeb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin: 2px;
+    flex-shrink: 0;
+  }
+
+  .slider-hint {
+    font-size: 9px;
+    color: #bbb;
+    font-family: 'Courier Prime', monospace;
+    text-align: center;
+    flex: 1;
+    letter-spacing: 0.04em;
+  }
+
+  .wf-nav {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+    border-bottom: 1.5px solid #eee;
+    padding-bottom: 10px;
+  }
+
+  .nav-item {
+    font-size: 9px;
+    padding: 3px 8px;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+    font-family: 'Courier Prime', monospace;
+    color: #bbb;
+  }
+
+  .nav-item.active {
+    border-color: #1a1a1a;
+    color: #1a1a1a;
+    font-weight: 700;
+  }
+
+  .hero-box {
+    border: 1.5px dashed #ccc;
+    border-radius: 4px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    background: #fafafa;
+  }
+
+  .hero-box span {
+    font-size: 9px;
+    color: #ccc;
+    font-family: 'Courier Prime', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .wf-card {
+    border: 1.5px dashed #ccc;
+    border-radius: 4px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fafafa;
+  }
+
+  .wf-card span {
+    font-size: 9px;
+    color: #bbb;
+    font-family: 'Courier Prime', monospace;
+  }
+
+  .annotation {
+    font-size: 8.5px;
+    color: #bbb;
+    font-family: 'Courier Prime', monospace;
+    font-style: italic;
+    text-align: center;
+    margin-top: 8px;
+    letter-spacing: 0.03em;
+  }
+
+  .state-box {
+    border: 1.5px dashed #ccc;
+    border-radius: 4px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+  }
+
+  .state-ok { border-color: #5a9e5a; }
+  .state-ok span { font-size: 10px; color: #5a9e5a; font-family: 'Courier Prime', monospace; }
+  .state-err { border-color: #c05050; }
+  .state-err span { font-size: 10px; color: #c05050; font-family: 'Courier Prime', monospace; }
+
+  .grid-prompt {
+    font-size: 9.5px;
+    color: #555;
+    font-family: 'Courier Prime', monospace;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .print-note {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 11px;
+    color: #bbb;
+    font-family: 'Courier Prime', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  @media print {
+    body { background: #fff; padding: 10px; }
+    .screens-row { gap: 16px; }
+    .print-note { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>CS-337 Human Computer Interaction · Lab 8</h1>
+  <h2>Low Fidelity Wireframes — CAPTCHA Design</h2>
+  <p>BESE-14AB · 27 March, 2026 · Instructor: Dr. Hasan Tahir Butt</p>
+</div>
+
+<div class="screens-row">
+
+  <!-- Screen 1: Text CAPTCHA -->
+  <div class="screen-wrap">
+    <div class="screen-num">01 — Text CAPTCHA</div>
+    <div class="phone">
+      <div class="phone-title">[ Text CAPTCHA ]</div>
+      <div class="wf-section">distorted text</div>
+      <div class="wf-captcha">
+        <div class="wf-distorted">A7xBp2</div>
+        <div class="icon-row">
+          <div class="icon-btn">↺</div>
+          <div class="icon-btn">♪</div>
+        </div>
+      </div>
+      <div class="wf-section">user input</div>
+      <div class="wf-field">Type characters above...</div>
+      <div class="wf-btn">[ VERIFY ]</div>
+      <div class="wf-section">success state</div>
+      <div class="state-box state-ok"><span>✓ Verification Successful</span></div>
+      <div class="wf-section">error state</div>
+      <div class="state-box state-err"><span>✗ Incorrect. Try again.</span></div>
+      <div class="annotation">↺ refresh · ♪ audio · leads to success/error</div>
+    </div>
+  </div>
+
+  <!-- Screen 2: Image CAPTCHA -->
+  <div class="screen-wrap">
+    <div class="screen-num">02 — Image CAPTCHA</div>
+    <div class="phone">
+      <div class="phone-title">[ Image CAPTCHA ]</div>
+      <div class="wf-captcha">
+        <div class="grid-prompt">Select all squares with: <b>traffic lights</b></div>
+        <div class="wf-grid">
+          <div class="wf-cell sel">img</div>
+          <div class="wf-cell">img</div>
+          <div class="wf-cell sel">img</div>
+          <div class="wf-cell">img</div>
+          <div class="wf-cell sel">img</div>
+          <div class="wf-cell">img</div>
+          <div class="wf-cell">img</div>
+          <div class="wf-cell sel">img</div>
+          <div class="wf-cell">img</div>
+        </div>
+        <div class="icon-row">
+          <div class="icon-btn">↺</div>
+          <div class="icon-btn">♪</div>
+        </div>
+      </div>
+      <div class="wf-btn">[ VERIFY ]</div>
+      <div class="annotation">shaded = selected · tap to toggle · 3×3 grid</div>
+    </div>
+  </div>
+
+  <!-- Screen 3: Slider CAPTCHA -->
+  <div class="screen-wrap">
+    <div class="screen-num">03 — Slider CAPTCHA</div>
+    <div class="phone">
+      <div class="phone-title">[ Slider CAPTCHA ]</div>
+      <div class="wf-section">puzzle image</div>
+      <div class="puzzle-img">
+        <span class="puzzle-label">[ puzzle background ]</span>
+        <div class="puzzle-hole">hole</div>
+        <div class="puzzle-piece">piece</div>
+      </div>
+      <div class="wf-section">drag track</div>
+      <div class="slider-track">
+        <div class="slider-thumb">→</div>
+        <div class="slider-hint">drag to complete puzzle</div>
+      </div>
+      <div class="wf-btn">[ VERIFY ]</div>
+      <div class="annotation">drag thumb → align piece with hole → verify</div>
+    </div>
+  </div>
+
+  <!-- Screen 4: Signup Page -->
+  <div class="screen-wrap">
+    <div class="screen-num">04 — Signup Page</div>
+    <div class="phone">
+      <div class="phone-title">[ Signup Page ]</div>
+      <div class="wf-section">form fields</div>
+      <div class="wf-field">Full Name</div>
+      <div class="wf-field">Email Address</div>
+      <div class="wf-field">Password</div>
+      <div class="wf-field">Confirm Password</div>
+      <div class="wf-section">dropdown</div>
+      <div class="wf-select">
+        <span>Select Country</span>
+        <span>▾</span>
+      </div>
+      <div class="wf-section">captcha</div>
+      <div class="wf-captcha">
+        <div class="wf-distorted" style="font-size:18px; letter-spacing:6px;">K3mZq9</div>
+        <div class="icon-row">
+          <div class="icon-btn">↺</div>
+          <div class="icon-btn">♪</div>
+        </div>
+        <div class="wf-field" style="margin-top:7px; margin-bottom:0;">Enter CAPTCHA...</div>
+      </div>
+      <div class="wf-btn">[ CREATE ACCOUNT ]</div>
+      <div class="annotation">keyboard-friendly · high contrast · clear errors</div>
+    </div>
+  </div>
+
+  <!-- Screen 5: Login Page -->
+  <div class="screen-wrap">
+    <div class="screen-num">05 — Login Page</div>
+    <div class="phone">
+      <div class="phone-title">[ Login Page ]</div>
+      <div class="wf-section">form fields</div>
+      <div class="wf-field">Email Address</div>
+      <div class="wf-field">Password</div>
+      <div class="wf-section">captcha</div>
+      <div class="wf-captcha">
+        <div class="wf-distorted" style="font-size:18px; letter-spacing:6px;">R9nWx4</div>
+        <div class="icon-row">
+          <div class="icon-btn">↺</div>
+          <div class="icon-btn">♪</div>
+        </div>
+        <div class="wf-field" style="margin-top:7px; margin-bottom:0;">Enter CAPTCHA...</div>
+      </div>
+      <div class="wf-btn">[ LOGIN ]</div>
+      <div class="wf-section">links</div>
+      <div class="wf-field" style="border:none; color:#aaa; font-size:9px; height:24px;">Forgot password?  ·  Create account</div>
+      <div class="wf-section">success state</div>
+      <div class="state-box state-ok"><span>✓ Login Successful</span></div>
+      <div class="wf-section">error state</div>
+      <div class="state-box state-err"><span>✗ Invalid credentials</span></div>
+      <div class="annotation">keyboard-friendly · clear errors · accessible</div>
+    </div>
+  </div>
+
+  <!-- Screen 6: Home Page -->
+  <div class="screen-wrap">
+    <div class="screen-num">06 — Home Page</div>
+    <div class="phone">
+      <div class="phone-title">[ Home Page ]</div>
+      <div class="wf-nav">
+        <div class="nav-item active">Home</div>
+        <div class="nav-item">Login</div>
+        <div class="nav-item">Signup</div>
+        <div class="nav-item">About</div>
+      </div>
+      <div class="hero-box"><span>[ HERO BANNER / ILLUSTRATION ]</span></div>
+      <div class="wf-section">feature cards</div>
+      <div class="card-grid">
+        <div class="wf-card"><span>Feature A</span></div>
+        <div class="wf-card"><span>Feature B</span></div>
+        <div class="wf-card"><span>Feature C</span></div>
+        <div class="wf-card"><span>Feature D</span></div>
+      </div>
+      <div class="wf-btn">[ GET STARTED ]</div>
+      <div class="annotation">top-nav · accessible links · keyboard nav</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="print-note">To save as PDF: Ctrl+P → Save as PDF · Set layout to Landscape for best results</div>
+
+</body>
+</html>
